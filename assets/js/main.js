@@ -75,6 +75,11 @@ document.addEventListener('DOMContentLoaded', function () {
     status.className = 'form-status' + (kind ? ' is-' + kind : '');
   }
 
+  form.addEventListener('input', function (e) {
+    var el = e.target;
+    if (el.getAttribute('aria-invalid') === 'true' && el.checkValidity()) el.removeAttribute('aria-invalid');
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
 
@@ -146,6 +151,8 @@ function setupIntro() {
 
   var done = false;
   var startTimer = null;
+  var settleTimer = null;
+  var run = 0; // bumps on every (re)start so stale callbacks from a previous run are ignored
 
   function show(btn, on) { if (btn) btn.hidden = !on; }
 
@@ -198,18 +205,28 @@ function setupIntro() {
       logo.style.transform = 'none';
     });
     var settled = false;
+    var myRun = run;
     function onEnd(e) {
-      if (settled || (e && e.propertyName !== 'transform')) return;
+      if (settled || myRun !== run || (e && e.propertyName !== 'transform')) return;
       settled = true;
       logo.removeEventListener('transitionend', onEnd);
       cleanup();
     }
     logo.addEventListener('transitionend', onEnd);
-    setTimeout(onEnd, 2600); // safety net if transitionend never fires
+    settleTimer = setTimeout(onEnd, 2600); // safety net if transitionend never fires
   }
 
   function start() {
+    run++;
+    var myRun = run;
     done = false;
+    clearTimeout(startTimer);
+    clearTimeout(settleTimer);
+    // Reset any half-finished glide from a previous run.
+    logo.style.transition = '';
+    logo.style.transform = '';
+    logo.style.opacity = '';
+    hero.classList.remove('is-morphing');
     show(replayBtn, false);
     show(skipBtn, true);
     hero.classList.remove('is-outro');
@@ -221,7 +238,7 @@ function setupIntro() {
     // If the film can't start promptly (slow network, autoplay blocked), skip it.
     startTimer = setTimeout(function () { if (video.paused || video.readyState < 3) finish(false); }, 6000);
     var p = video.play();
-    if (p && p.catch) p.catch(function () { finish(false); });
+    if (p && p.catch) p.catch(function () { if (myRun === run) finish(false); });
   }
 
   video.addEventListener('playing', function () { clearTimeout(startTimer); });
@@ -236,5 +253,15 @@ function setupIntro() {
   if (skipBtn) skipBtn.addEventListener('click', function () { finish(false); });
   if (replayBtn) replayBtn.addEventListener('click', start);
 
-  start();
+  // A tab opened in the background shouldn't burn through (or time out) the intro
+  // unseen: wait until it's actually visible.
+  if (document.hidden) {
+    document.addEventListener('visibilitychange', function onVisible() {
+      if (document.hidden) return;
+      document.removeEventListener('visibilitychange', onVisible);
+      start();
+    });
+  } else {
+    start();
+  }
 }

@@ -262,9 +262,12 @@ p { margin: 0 0 1em; }
 #shows .section-head { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 1rem; }
 #shows .section-head .kicker { grid-column: 1 / -1; }
 #shows .section-head h2 { margin: 0; }
+.cal-links { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
+.cal-download { font: 400 0.75rem var(--mono); color: var(--muted); }
+.cal-download:hover { color: var(--cyan); }
 @media (max-width: 560px) {
   #shows .section-head { grid-template-columns: 1fr; row-gap: 1rem; }
-  #shows .section-head .btn { justify-self: start; }
+  #shows .section-head .cal-links { justify-self: start; align-items: flex-start; }
 }
 
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }

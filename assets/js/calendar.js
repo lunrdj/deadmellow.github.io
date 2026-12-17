@@ -52,8 +52,8 @@
       'BEGIN:VEVENT',
       'UID:' + show.start.getTime() + '-' + safeFilename(show.title) + '@deadmellow.com',
       'DTSTAMP:' + icsUTC(new Date()),
-      'DTSTART:' + icsUTC(show.start),
-      'DTEND:' + icsUTC(show.end),
+      show.allDay ? 'DTSTART;VALUE=DATE:' + icsDate(show.start) : 'DTSTART:' + icsUTC(show.start),
+      show.allDay ? 'DTEND;VALUE=DATE:' + icsDate(show.end) : 'DTEND:' + icsUTC(show.end),
       'SUMMARY:' + escapeICS(show.rawTitle),
       show.location ? 'LOCATION:' + escapeICS(show.location) : null,
       'END:VEVENT',
@@ -75,12 +75,22 @@
     return stripped || t;
   }
 
+  // All-day dates have no time or zone. Pin them to noon UTC so they land on the
+  // same calendar day in Denver whatever the visitor's own time zone is.
+  function dayToDate(t) { return new Date(Date.UTC(t.year, t.month - 1, t.day, 12)); }
+
+  function icsDate(date) { return date.toISOString().slice(0, 10).replace(/-/g, ''); }
+
   function toShow(ev, start, end) {
     var location = ev.location ? String(ev.location).trim() : '';
-    var startDate = start.toJSDate();
-    var endDate = end ? end.toJSDate() : null;
-    if (!endDate || endDate <= startDate) endDate = new Date(startDate.getTime() + DEFAULT_LENGTH_MS);
+    var allDay = !!start.isDate;
+    var startDate = allDay ? dayToDate(start) : start.toJSDate();
+    var endDate = end ? (allDay ? dayToDate(end) : end.toJSDate()) : null;
+    if (!endDate || endDate <= startDate) {
+      endDate = new Date(startDate.getTime() + (allDay ? 864e5 : DEFAULT_LENGTH_MS));
+    }
     return {
+      allDay: allDay,
       rawTitle: ev.summary || 'deadmellow live',
       title: cleanTitle(ev.summary),
       venue: location.split(/\n/)[0],
@@ -102,10 +112,10 @@
     // Group overrides (RECURRENCE-ID) with their master event.
     var masters = {};
     var exceptions = [];
-    root.getAllSubcomponents('vevent').forEach(function (comp) {
+    root.getAllSubcomponents('vevent').forEach(function (comp, i) {
       var ev = new ICAL.Event(comp);
       if (ev.isRecurrenceException()) exceptions.push(ev);
-      else masters[ev.uid] = ev;
+      else masters[ev.uid || 'no-uid-' + i] = ev;   // don't let UID-less events overwrite each other
     });
     exceptions.forEach(function (ex) {
       var master = masters[ex.uid];
@@ -162,8 +172,9 @@
     var body = el('div', 'show-body');
     body.appendChild(el('h3', null, show.title));
     var meta = el('p', 'show-meta');
-    meta.appendChild(document.createTextNode(
-      fmt(show.start, { weekday: 'short', year: isPast ? 'numeric' : undefined, hour: 'numeric', minute: '2-digit' }) + ' MT'
+    meta.appendChild(document.createTextNode(show.allDay
+      ? fmt(show.start, { weekday: 'short', year: isPast ? 'numeric' : undefined }) + ' · All day'
+      : fmt(show.start, { weekday: 'short', year: isPast ? 'numeric' : undefined, hour: 'numeric', minute: '2-digit' }) + ' MT'
     ));
     if (show.venue) {
       meta.appendChild(document.createTextNode(' · '));
