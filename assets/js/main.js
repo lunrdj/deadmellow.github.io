@@ -138,7 +138,7 @@ function setupIntro() {
   if (!hero || !video || !logo) return;
 
   // Where the logo sits in the film's final frame, as fractions of the frame.
-  var LOGO_IN_FRAME = { left: 0.34323, top: 0.29875, width: 0.31771 };
+  var LOGO_IN_FRAME = { left: 0.34271, top: 0.29750, width: 0.31771 };
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saveData = navigator.connection && navigator.connection.saveData;
