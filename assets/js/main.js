@@ -63,6 +63,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  setupIntro();
+
   /* ---- Booking form (Formspree) ---- */
   var form = document.getElementById('booking-form');
   var status = document.getElementById('form-status');
@@ -121,3 +123,112 @@ document.addEventListener('DOMContentLoaded', function () {
       .then(function () { button.disabled = false; });
   });
 });
+
+/*
+ * Hero intro: the film plays once, muted. Its last frame is the deadmellow logo;
+ * at that moment an identical static logo is laid exactly over it, the film fades
+ * away, and the logo glides into its place in the page layout.
+ */
+function setupIntro() {
+  var hero = document.querySelector('.hero');
+  var video = hero && hero.querySelector('.hero-video');
+  var logo = hero && hero.querySelector('.hero-logo img');
+  var skipBtn = hero && hero.querySelector('.intro-skip');
+  var replayBtn = hero && hero.querySelector('.intro-replay');
+  if (!hero || !video || !logo) return;
+
+  // Where the logo sits in the film's final frame, as fractions of the frame.
+  var LOGO_IN_FRAME = { left: 0.34323, top: 0.29875, width: 0.31771 };
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saveData = navigator.connection && navigator.connection.saveData;
+  var deepLink = location.hash && location.hash !== '#home' && location.hash !== '#top';
+  if (reduceMotion || saveData || deepLink || !(video.canPlayType('video/mp4') || video.canPlayType('video/webm'))) return;
+
+  var done = false;
+  var startTimer = null;
+
+  function show(btn, on) { if (btn) btn.hidden = !on; }
+
+  function frameRectOfLogo() {
+    var r = video.getBoundingClientRect();
+    var vw = video.videoWidth || 1920, vh = video.videoHeight || 800;
+    var s = Math.max(r.width / vw, r.height / vh);        // object-fit: cover
+    var rw = vw * s, rh = vh * s;
+    var ox = r.left + (r.width - rw) / 2, oy = r.top + (r.height - rh) / 2;
+    return { left: ox + LOGO_IN_FRAME.left * rw, top: oy + LOGO_IN_FRAME.top * rh, width: LOGO_IN_FRAME.width * rw };
+  }
+
+  function cleanup() {
+    logo.style.transition = '';
+    logo.style.transform = '';
+    logo.style.opacity = '';
+    hero.classList.remove('is-morphing');
+    show(replayBtn, true);
+  }
+
+  function finish(morph) {
+    if (done) return;
+    done = true;
+    clearTimeout(startTimer);
+    show(skipBtn, false);
+
+    if (!morph) {
+      video.pause();
+      hero.classList.remove('is-intro');
+      hero.classList.add('is-outro');
+      show(replayBtn, true);
+      return;
+    }
+
+    // 1. Lay the static logo exactly over the film's logo.
+    var to = logo.getBoundingClientRect();
+    var from = frameRectOfLogo();
+    var k = from.width / to.width;
+    hero.classList.add('is-morphing');
+    logo.style.transition = 'none';
+    logo.style.opacity = '1';
+    logo.style.transform = 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + k + ')';
+
+    // 2. Let the film fade out underneath it, then 3. glide the logo home.
+    hero.classList.remove('is-intro');
+    hero.classList.add('is-outro');
+    void logo.offsetWidth; // commit the starting position before animating
+    requestAnimationFrame(function () {
+      logo.style.transition = 'transform 1.4s cubic-bezier(.65,0,.25,1) .7s';
+      logo.style.transform = 'none';
+    });
+    var settled = false;
+    function onEnd(e) {
+      if (settled || (e && e.propertyName !== 'transform')) return;
+      settled = true;
+      logo.removeEventListener('transitionend', onEnd);
+      cleanup();
+    }
+    logo.addEventListener('transitionend', onEnd);
+    setTimeout(onEnd, 2600); // safety net if transitionend never fires
+  }
+
+  function start() {
+    done = false;
+    show(replayBtn, false);
+    show(skipBtn, true);
+    hero.classList.remove('is-outro');
+    hero.classList.add('is-intro');
+    video.muted = true;
+    video.preload = 'auto';
+    try { video.currentTime = 0; } catch (e) { /* not loaded yet */ }
+    // If the film can't start promptly (slow network, autoplay blocked), skip it.
+    startTimer = setTimeout(function () { if (video.paused || video.readyState < 3) finish(false); }, 6000);
+    var p = video.play();
+    if (p && p.catch) p.catch(function () { finish(false); });
+  }
+
+  video.addEventListener('playing', function () { clearTimeout(startTimer); });
+  video.addEventListener('ended', function () { finish(true); });
+  video.addEventListener('error', function () { finish(false); }, true);
+  if (skipBtn) skipBtn.addEventListener('click', function () { finish(false); });
+  if (replayBtn) replayBtn.addEventListener('click', start);
+
+  start();
+}
