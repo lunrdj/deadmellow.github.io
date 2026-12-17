@@ -2,29 +2,52 @@ name: Refresh iCloud Calendar
 
 on:
   schedule:
-    - cron: '0 7 * * *'    # every day at midnight MST (07:00 UTC)
+    - cron: '0 7 * * *'    # daily, midnight MST (07:00 UTC)
   workflow_dispatch:        # manual trigger
+
+permissions: {}
+
+concurrency:
+  group: update-calendar
+  cancel-in-progress: false
 
 jobs:
   update-calendar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
-    runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Download latest .ics
+        env:
+          # Optional: store the published-calendar URL as a repository secret named
+          # ICLOUD_CALENDAR_URL to keep it out of the repo. Falls back to the public URL.
+          CAL_URL: ${{ secrets.ICLOUD_CALENDAR_URL || 'https://p28-caldav.icloud.com/published/2/MTk5MTY1Mjg0MTk5MTY1Mn36jlThhyne4huQCwOymWWDNlC-pFdjiVMB-Vz4dy-Cyq_QN8C-WjZU7FRM_0EwrlZMnPOFL3alE2uV1r8vDvY' }}
         run: |
-          curl -L 'https://p28-caldav.icloud.com/published/2/MTk5MTY1Mjg0MTk5MTY1Mn36jlThhyne4huQCwOymWWDNlC-pFdjiVMB-Vz4dy-Cyq_QN8C-WjZU7FRM_0EwrlZMnPOFL3alE2uV1r8vDvY' \
-            -o calendar.ics
+          set -euo pipefail
+          curl --fail --silent --show-error --location --proto '=https' \
+               --max-time 60 --retry 3 --max-filesize 5000000 \
+               "$CAL_URL" -o calendar.new
+          # Only accept a real calendar; never publish an error page or empty file.
+          if ! head -c 200 calendar.new | tr -d '\r' | grep -q '^BEGIN:VCALENDAR'; then
+            echo "::error::Downloaded file is not an iCalendar file; keeping the old one."
+            exit 1
+          fi
+          if ! grep -q 'END:VCALENDAR' calendar.new; then
+            echo "::error::Downloaded calendar looks truncated; keeping the old one."
+            exit 1
+          fi
+          mv calendar.new calendar.ics
 
       - name: Commit & push changes
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add calendar.ics
-          if ! git diff --cached --exit-code; then
+          if ! git diff --cached --quiet; then
             git commit -m "Automated: update calendar.ics"
             git push
           else

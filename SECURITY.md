@@ -1,21 +1,19 @@
 # Security Policy
 
-## Supported Versions
+This repository is the static website for deadmellow (https://deadmellow.com), served by GitHub Pages.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+## Reporting a vulnerability
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+Please report security issues privately using GitHub's
+[private vulnerability reporting](../../security/advisories/new)
+(the **Security** tab → **Report a vulnerability**). Please don't open a public issue.
 
-## Reporting a Vulnerability
+Expect an acknowledgement within a week. Only the current `main` branch is supported.
 
-Use this section to tell people how to report a vulnerability.
+## Notes for maintainers
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+- The site is static: no server-side code, no secrets. Never commit API keys or passwords.
+- All scripts, styles and fonts are self-hosted; the Content-Security-Policy in `index.html`
+  allows only this site, the SoundCloud player and Formspree (the booking form).
+  If you add a third-party embed or script, update that policy.
+- Keep inline `<script>` and `style=""` out of the HTML; the policy blocks them.
