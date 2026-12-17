@@ -64,7 +64,7 @@
 
   <main id="main">
     <section id="home" class="hero" aria-labelledby="hero-title">
-      <img class="hero-bg" src="assets/img/hero-end.webp" width="1280" height="534" alt="">
+      <img class="hero-bg" src="assets/img/hero-end.webp" width="960" height="401" alt="">
       <!-- Intro film: plays once (muted), ends on the logo, which then glides into place.
            Started by assets/js/main.js; skipped for reduced motion / data saver. -->
       <video class="hero-video" muted playsinline preload="none" poster="assets/img/hero-start.webp"
@@ -95,7 +95,10 @@
       <div class="section-head">
         <p class="kicker">01 / Live</p>
         <h2 id="shows-title">Upcoming shows</h2>
-        <a class="btn btn-small btn-ghost" href="calendar.ics" download>Subscribe to calendar</a>
+        <div class="cal-links">
+          <a class="btn btn-small btn-ghost" href="webcal://deadmellow.com/calendar.ics">Subscribe to calendar</a>
+          <a class="cal-download" href="calendar.ics" download>or download .ics</a>
+        </div>
       </div>
       <div id="calendar-list" class="show-list" aria-live="polite">
         <p class="muted">Loading shows…</p>
