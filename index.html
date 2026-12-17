@@ -1,269 +1,197 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Basic Page Needs -->
   <meta charset="utf-8">
-  <title>DEADMELLOW | DENVER</title>
-
-  <!-- Mobile Specific Metas -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="DeadMellow: Denver-based DJ Tim Toole mixing pop, house, and trap to connect people through music.">
-  <meta property="og:title" content="DEADMELLOW | Denver DJ Tim Toole">
-  <meta property="og:description" content="DeadMellow: Denver-based DJ Tim Toole mixing pop, house, and trap to connect people through music.">
-  <meta property="og:image" content="images/IMG_1289.PNG">
-  <meta property="og:url" content="https://deadmellow.github.io">
+  <!-- GitHub Pages can't set response headers, so the policy lives here.
+       No inline scripts or styles are allowed: keep all JS/CSS in files. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://formspree.io; frame-src https://w.soundcloud.com; form-action https://formspree.io; base-uri 'none'; manifest-src 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>deadmellow — Denver DJ</title>
+  <meta name="description" content="deadmellow is Denver DJ Tim Toole, mixing pop, house and trap to connect people through music. Upcoming shows, mixes and booking.">
+  <link rel="canonical" href="https://deadmellow.com/">
+  <meta name="theme-color" content="#07080f">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="deadmellow">
+  <meta property="og:title" content="deadmellow — Denver DJ">
+  <meta property="og:description" content="Pop, house and trap from Denver. Upcoming shows, mixes and booking.">
+  <meta property="og:url" content="https://deadmellow.com/">
+  <meta property="og:image" content="https://deadmellow.com/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The deadmellow neon glitch logo">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Content Security Policy for testing (server header preferred) -->
-  <meta http-equiv="Content-Security-Policy" content="
-    default-src 'self' https://w.soundcloud.com https://api.soundcloud.com;
-    script-src 'self' https://ajax.googleapis.com https://cdn.jsdelivr.net 'unsafe-inline';
-    style-src 'self' 'unsafe-inline' https://w.soundcloud.com;
-    img-src 'self' data: https://w.soundcloud.com;
-    frame-src https://w.soundcloud.com;
-    connect-src 'self' https://api.soundcloud.com;
-    object-src 'none';
-    base-uri 'self';
-    form-action 'self';
-  ">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="16x16">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="css/default.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/media-queries.css">
-  <link rel="stylesheet" href="css/magnific-popup.css">
-  <link rel="stylesheet" href="css/frostedcard.css">
-  
-  <!-- Favicons -->
-  <link rel="shortcut icon" href="favicon (1).png">
+  <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/logo.webp">
+  <link rel="stylesheet" href="assets/css/site.css">
 
-  <!-- ical.js (deferred to ensure it is available when calendar parser runs) -->
-  <script src="https://cdn.jsdelivr.net/npm/ical.js@1.4.0/build/ical.min.js" defer></script>
-
-  <style>
-    /* small, safe addition — move to CSS file */
-    .responsive-embed{ position:relative; width:100%; padding-bottom:56.25%; /* 16:9 */ height:0; overflow:hidden; }
-    .responsive-embed iframe{ position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
-    /* increase touch target for buttons/links on small screens */
-    .submit{ padding:12px 18px; font-size:1rem; }
-  </style>
-
-  <!-- Preload critical fonts -->
-  <link rel="preload" href="/fonts/MadeMellow-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/MadeMellow-Regular.woff" as="font" type="font/woff" crossorigin>
-  <!-- If you have a bold/italic face add additional preload lines similarly -->
-
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/vendor/ical-1.5.0.min.js" defer></script>
+  <script src="assets/js/calendar.js" defer></script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- site title topbar -->
-  <div class="site-topbar" role="banner" aria-label="Site title">
-    <h1 class="site-title">deadmellow</h1>
-  </div>
-  
-  <!-- Header -->
-  <header id="home">
-
-    <nav id="nav-wrap" aria-label="Main navigation">
-      <a class="mobile-btn" href="#nav-wrap" title="Show navigation">Show navigation</a>
-      <a class="mobile-btn" href="#" title="Hide navigation">Hide navigation</a>
-
-      <ul id="nav" class="nav">
-        <li class="current"><a class="smoothscroll" href="#home">Home</a></li>
-        <li><a class="smoothscroll" href="#about">About</a></li>
-        <li><a class="smoothscroll" href="#resume">Music</a></li>
-        <li><a class="smoothscroll" href="#contact">Contact</a></li>
+  <header class="topbar" id="top">
+    <a class="brand" href="#top" aria-label="deadmellow, back to top">
+      <img src="favicon.svg" alt="" width="28" height="28">
+      <span>deadmellow</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#shows">Shows</a></li>
+        <li><a href="#music">Music</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a class="nav-cta" href="#booking">Book</a></li>
       </ul>
     </nav>
-
-    <div class="row banner">
-      <div class="banner-text">
-        <h1 class="responsive-headline"></h1>
-        <h3></h3>
-        <hr>
-        <!-- optional social links
-        <ul class="social-links">
-          <li><a href="https://soundcloud.com/deadmellow"><i class="fa fa-soundcloud"></i></a></li>
-          <li><a href="https://audius.co/deadmellow"><img src="path/to/audius-icon.png" alt="Audius" style="width:16px;height:16px;"></a></li>
-        </ul>
-        -->
-      </div>
-    </div>
-
-    <p class="scrolldown">
-      <a class="smoothscroll" href="#about" aria-label="Scroll to About"><i class="icon-down-circle"></i></a>
-    </p>
-
-    <div class="overlay-split-window">
-      <div class="row">
-        <div class="six columns upcoming-calendar">
-          <h2>Upcoming Shows</h2>
-          <p><a href="calendar.ics" class="button">Subscribe to Calendar</a></p>
-          <div id="calendar-list" aria-live="polite"></div>
-        </div>
-
-        <div class="six columns upcoming-soundcloud">
-          <h2>Latest Mixes</h2>
-          <div class="responsive-embed">
-            <iframe loading="lazy" title="DeadMellow SoundCloud"
-              src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/users/40112421&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;visual=true">
-            </iframe>
-          </div>
-        </div>
-      </div>
-    </div>
-
   </header>
 
-  <!-- About Section -->
-  <section id="about">
-    <div class="row">
-      <div class="three columns">
-        <img class="profile-pic" src="images/IMG_1289.PNG" alt="Tim Toole DJ profile shot" loading="lazy" />
-      </div>
-      <div class="nine columns main-col">
-        <h2>About Me</h2>
-        <p>The deadmellow project is a way to connect people through music. Tim set out to play music that makes people happy.
-          Deadmellow is based out of Denver.
-        </p>
-
-        <div class="row">
-          <div class="columns contact-details">
-            <h2>Booking</h2>
-            <p class="address">
-              <span>Tim</span><br>
-              <span>tim@deadmellow.com</span>
-            </p>
-          </div>
+  <main id="main">
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <img class="hero-bg" src="assets/img/hero-end.webp" width="1280" height="534" alt="">
+      <!-- Intro film: plays once (muted), ends on the logo, which then glides into place.
+           Started by assets/js/main.js; skipped for reduced motion / data saver. -->
+      <video class="hero-video" muted playsinline preload="none" poster="assets/img/hero-start.webp"
+             aria-hidden="true" tabindex="-1" disableremoteplayback>
+        <source src="assets/video/hero-854.mp4" type="video/mp4" media="(max-width: 760px)">
+        <source src="assets/video/hero-854.webm" type="video/webm" media="(max-width: 760px)">
+        <source src="assets/video/hero-1600.mp4" type="video/mp4">
+        <source src="assets/video/hero-1600.webm" type="video/webm">
+      </video>
+      <div class="hero-scan" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">Denver, Colorado</p>
+        <h1 id="hero-title" class="hero-logo">
+          <img src="assets/img/logo.webp" width="610" height="268" alt="deadmellow">
+        </h1>
+        <p class="tagline">Pop, house &amp; trap, mixed to make people happy.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#booking">Book a set</a>
+          <a class="btn btn-ghost" href="#music">Hear the mixes</a>
         </div>
       </div>
-    </div>
-  </section>
+      <button class="intro-btn intro-skip" type="button" hidden>Skip intro</button>
+      <button class="intro-btn intro-replay" type="button" hidden>Replay intro</button>
+      <a class="scroll-cue" href="#shows" aria-label="Scroll to upcoming shows"><span aria-hidden="true"></span></a>
+    </section>
 
-  <!-- Resume / Music -->
-  <section id="resume">
-    <div class="row education">
-      <div class="three columns header-col">
-        <h1><span>Music</span></h1>
+    <section id="shows" class="section" aria-labelledby="shows-title">
+      <div class="section-head">
+        <p class="kicker">01 / Live</p>
+        <h2 id="shows-title">Upcoming shows</h2>
+        <a class="btn btn-small btn-ghost" href="calendar.ics" download>Subscribe to calendar</a>
+      </div>
+      <div id="calendar-list" class="show-list" aria-live="polite">
+        <p class="muted">Loading shows…</p>
+      </div>
+    </section>
+
+    <section id="music" class="section" aria-labelledby="music-title">
+      <div class="section-head">
+        <p class="kicker">02 / Mixes</p>
+        <h2 id="music-title">Latest mixes</h2>
+      </div>
+      <div class="player">
+        <iframe title="deadmellow on SoundCloud" loading="lazy" allow="autoplay"
+                src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/users/40112421&amp;color=%23ff3df2&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;visual=true"></iframe>
+      </div>
+      <ul class="platforms">
+        <li>
+          <a href="https://soundcloud.com/deadmellow" rel="noopener" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.999 14.165c-.052 1.796-1.612 3.169-3.4 3.169h-8.18a.68.68 0 0 1-.675-.683V7.862a.747.747 0 0 1 .452-.724s.75-.513 2.333-.513a5.364 5.364 0 0 1 2.763.755 5.433 5.433 0 0 1 2.57 3.54c.282-.08.574-.121.868-.12.884 0 1.73.358 2.347.992s.948 1.49.922 2.373ZM10.721 8.421c.247 2.98.427 5.697 0 8.672a.264.264 0 0 1-.53 0c-.395-2.946-.22-5.718 0-8.672a.264.264 0 0 1 .53 0ZM9.072 9.448c.285 2.659.37 4.986-.006 7.655a.277.277 0 0 1-.55 0c-.331-2.63-.256-5.02 0-7.655a.277.277 0 0 1 .556 0Zm-1.663-.257c.27 2.726.39 5.171 0 7.904a.266.266 0 0 1-.532 0c-.38-2.69-.257-5.21 0-7.904a.266.266 0 0 1 .532 0Zm-1.647.77a26.108 26.108 0 0 1-.008 7.147.272.272 0 0 1-.542 0 27.955 27.955 0 0 1 0-7.147.275.275 0 0 1 .55 0Zm-1.67 1.769c.421 1.865.228 3.5-.029 5.388a.257.257 0 0 1-.514 0c-.21-1.858-.398-3.549 0-5.389a.272.272 0 0 1 .543 0Zm-1.655-.273c.388 1.897.26 3.508-.01 5.412-.026.28-.514.283-.54 0-.244-1.878-.347-3.54-.01-5.412a.283.283 0 0 1 .56 0Zm-1.668.911c.4 1.268.257 2.292-.026 3.572a.257.257 0 0 1-.514 0c-.241-1.262-.354-2.312-.023-3.572a.283.283 0 0 1 .563 0Z"/></svg>
+            SoundCloud<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://audius.co/deadmellow" rel="noopener" target="_blank">
+            <span class="icon-audius" aria-hidden="true"></span>
+            Audius<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="about" class="section about" aria-labelledby="about-title">
+      <figure class="about-photo">
+        <img src="assets/img/live-500.webp"
+             srcset="assets/img/live-500.webp 500w, assets/img/live-900.webp 900w"
+             sizes="(min-width: 900px) 380px, 90vw"
+             width="900" height="1353" loading="lazy"
+             alt="deadmellow behind the decks, arm raised to a packed crowd">
+      </figure>
+      <div class="about-copy">
+        <p class="kicker">03 / About</p>
+        <h2 id="about-title">Music that connects people</h2>
+        <p>deadmellow is the project of Denver DJ Tim Toole, built on one simple idea: play music that makes people happy.</p>
+        <p>Sets move between pop, house and trap, reading the room and keeping the floor moving, from neighborhood bars to packed clubs.</p>
+        <img class="about-wide"
+             src="assets/img/crowd-800.webp"
+             srcset="assets/img/crowd-800.webp 800w, assets/img/crowd-1600.webp 1600w"
+             sizes="(min-width: 900px) 560px, 90vw"
+             width="1600" height="1067" loading="lazy"
+             alt="deadmellow mixing on stage in front of a cheering crowd">
+      </div>
+    </section>
+
+    <section id="booking" class="section booking" aria-labelledby="booking-title">
+      <div class="section-head">
+        <p class="kicker">04 / Booking</p>
+        <h2 id="booking-title">Book deadmellow</h2>
+        <p class="muted">Clubs, bars, private events and festivals. Send the details and you'll hear back soon.</p>
       </div>
 
-      <div class="nine columns main-col">
-        <div class="row item">
-          <div class="twelve columns">
-            <div class="soundcloud-embed">
-              <iframe width="100%" height="450" scrolling="no" frameborder="no" loading="lazy" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/users/40112421&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;visual=true" title="DeadMellow mixes"></iframe>
-            </div>
-          </div>
+      <form id="booking-form" class="booking-form" action="https://formspree.io/f/mwlbnkjg" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Booking request from deadmellow.com">
+        <div class="hp" aria-hidden="true">
+          <label for="gotcha">Leave this empty</label>
+          <input type="text" id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
         </div>
-      </div>
-    </div>
 
-    <section id="works"></section>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact">
-    <div class="row section-head">
-    </div>
-
-    <div class="row">
-      <div class="eight columns">
-        <!-- Replace YOUR_FORM_ID with your Formspree form ID -->
-        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" id="contactForm" name="contactForm" accept-charset="UTF-8" novalidate>
-          <fieldset>
-            <!-- honeypot to reduce spam -->
-            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-            <input type="hidden" name="_subject" value="New booking request from website">
-
-            <div>
-              <label for="contactName">Name <span class="required">*</span></label>
-              <input type="text" value="" size="35" id="contactName" name="contactName" required>
-            </div>
-
-            <div>
-              <label for="contactEmail">Email <span class="required">*</span></label>
-              <input type="email" value="" size="35" id="contactEmail" name="contactEmail" required>
-            </div>
-
-            <div>
-              <label for="contactSubject">Subject</label>
-              <input type="text" value="" size="35" id="contactSubject" name="contactSubject">
-            </div>
-
-            <div>
-              <label for="contactMessage">Message <span class="required">*</span></label>
-              <textarea cols="50" rows="15" id="contactMessage" name="contactMessage" required></textarea>
-            </div>
-
-            <div>
-              <button type="submit" class="submit">Submit</button>
-              <span id="image-loader" aria-hidden="true" style="display:none;">
-                <img alt="" src="images/loader.gif">
-              </span>
-            </div>
-          </fieldset>
-        </form>
-
-        <div id="message-warning" style="display:none;"> Error sending message</div>
-        <div id="message-success" style="display:none;">
-          <i class="fa fa-check"></i>Your message was sent, thank you!<br>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
         </div>
-      </div>
-     </div>
-  </section>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200">
+        </div>
+        <div class="field">
+          <label for="f-date">Event date <span class="opt">(optional)</span></label>
+          <input id="f-date" name="event_date" type="date">
+        </div>
+        <div class="field">
+          <label for="f-venue">Venue / city <span class="opt">(optional)</span></label>
+          <input id="f-venue" name="venue" type="text" maxlength="150">
+        </div>
+        <div class="field field-full">
+          <label for="f-message">Tell me about the event</label>
+          <textarea id="f-message" name="message" rows="6" required minlength="10" maxlength="5000"></textarea>
+        </div>
+        <div class="field-full form-foot">
+          <button class="btn btn-primary" type="submit">Send request</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+  </main>
 
-  <!-- footer -->
-  <footer>
-    <div class="row">
-      <div class="twelve columns">
-        <ul class="social-links">
-          <li><a href="https://soundcloud.com/deadmellow"><i class="fa fa-soundcloud"></i></a></li>
-          <li><a href="https://audius.co/deadmellow"><img src="/images/audius.png" alt="Audius" style="width:16px;height:16px;"></a></li>
-        </ul>
-
-        <ul class="copyright">
-          <li>&copy;Copyright 2024 deadmellow</li>
-          <li>Design by deadmellow & <a title="Styleshout" href="http://www.styleshout.com/">Styleshout</a></li>
-        </ul>
-      </div>
-
-      <div id="go-top"><a class="smoothscroll" title="Back to Top" href="#home"><i class="icon-up-open"></i></a></div>
-    </div>
+  <footer class="footer">
+    <p>&copy; <span id="year">2026</span> deadmellow · Denver, CO</p>
+    <a href="#top">Back to top ↑</a>
   </footer>
-
-  <!-- Scripts -->
-  <!-- NOTE: add SRI integrity when you pin a specific CDN file hash; avoid using an incorrect placeholder -->
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"
-          crossorigin="anonymous"
-          onerror="this.onerror=null;this.src='js/jquery-1.10.2.min.js'"></script>
-  <script src="js/jquery-migrate-1.2.1.min.js" defer></script>
-  <script src="js/jquery.flexslider.js" defer></script>
-  <script src="js/waypoints.js" defer></script>
-  <script src="js/jquery.fittext.js" defer></script>
-  <script src="js/magnific-popup.js" defer></script>
-  <script src="js/init.js" defer></script>
-  
-  <!-- calendar script moved to external file for CSP and caching -->
-  <script src="js/calendar.js" defer></script>
-  <!-- contact form client handler -->
-  <script src="js/contact.js" defer></script>
-  
-  <div id="sc-placeholder" class="responsive-embed" aria-hidden="false">
-    <button id="sc-load" class="button">Load mixes</button>
-  </div>
-
-  <script>
-  // filepath: c:\Users\ttoole\Documents\GitHub\deadmellow.github.io\js\soundcloud-loader.js
-  document.addEventListener('DOMContentLoaded', function () {
-    var btn = document.getElementById('sc-load');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      var container = document.getElementById('sc-placeholder');
-      container.innerHTML = '<iframe loading="lazy" title="DeadMellow SoundCloud" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/users/40112421&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;visual=true"></iframe>';
-    });
-  });
-  </script>
-  
 </body>
 </html>
