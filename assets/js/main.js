@@ -140,10 +140,9 @@ function setupIntro() {
   // Where the logo sits in the film's final frame, as fractions of the frame.
   var LOGO_IN_FRAME = { left: 0.34271, top: 0.29750, width: 0.31771 };
 
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var saveData = navigator.connection && navigator.connection.saveData;
-  var deepLink = location.hash && location.hash !== '#home' && location.hash !== '#top';
-  if (reduceMotion || saveData || deepLink || !(video.canPlayType('video/mp4') || video.canPlayType('video/webm'))) return;
+  // assets/js/intro-gate.js already decided (before first paint) whether to play.
+  var root = document.documentElement;
+  if (!root.classList.contains('intro-pending')) return;
 
   var done = false;
   var startTimer = null;
@@ -215,6 +214,7 @@ function setupIntro() {
     show(skipBtn, true);
     hero.classList.remove('is-outro');
     hero.classList.add('is-intro');
+    root.classList.remove('intro-pending');
     video.muted = true;
     video.preload = 'auto';
     try { video.currentTime = 0; } catch (e) { /* not loaded yet */ }
@@ -226,7 +226,13 @@ function setupIntro() {
 
   video.addEventListener('playing', function () { clearTimeout(startTimer); });
   video.addEventListener('ended', function () { finish(true); });
-  video.addEventListener('error', function () { finish(false); }, true);
+  // <source> elements fire 'error' as the browser skips ones it won't use (e.g. the
+  // phone-sized file on a desktop). Only give up once no source is left to try.
+  video.addEventListener('error', function () {
+    setTimeout(function () {
+      if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) finish(false);
+    }, 0);
+  }, true);
   if (skipBtn) skipBtn.addEventListener('click', function () { finish(false); });
   if (replayBtn) replayBtn.addEventListener('click', start);
 

@@ -170,7 +170,7 @@ p { margin: 0 0 1em; }
 .hero-bg { filter: saturate(1.15); }
 /* Video only exists visually while the intro runs (JS adds .is-intro / .is-outro). */
 .hero-video { display: none; background: #101a28; }
-.hero.is-intro .hero-video, .hero.is-outro .hero-video { display: block; }
+.intro-pending .hero-video, .hero.is-intro .hero-video, .hero.is-outro .hero-video { display: block; }
 .hero.is-outro .hero-video { opacity: 0; transition: opacity 0.7s ease; }
 
 .hero::after {
@@ -197,8 +197,10 @@ p { margin: 0 0 1em; }
 .hero .eyebrow, .hero .tagline { transition: opacity 0.9s ease 1.5s, transform 0.9s ease 1.5s; }
 
 /* While the film plays: show it unshaded; logo + copy wait for the hand-off. */
+.intro-pending .hero::after, .intro-pending .hero-scan,
 .hero.is-intro::after, .hero.is-intro .hero-scan { opacity: 0; transition: none; }
-.hero.is-intro .hero-logo img { opacity: 0; filter: none; transition: none; }
+.intro-pending .hero-logo img, .hero.is-intro .hero-logo img { opacity: 0; filter: none; transition: none; }
+.intro-pending .hero .eyebrow, .intro-pending .hero .tagline,
 .hero.is-intro .eyebrow, .hero.is-intro .tagline { opacity: 0; transform: translateY(10px); transition: none; }
 .hero.is-morphing .hero-logo img { filter: none; }
 
@@ -336,7 +338,7 @@ p { margin: 0 0 1em; }
   border: 1px solid rgba(63, 245, 224, 0.5); box-shadow: var(--glow-c);
 }
 .about-copy p { color: #cfd3e2; font-size: 1.1rem; max-width: 56ch; }
-.about-wide { margin-top: 2rem; border-radius: var(--radius); border: 1px solid var(--border); filter: grayscale(0.2) contrast(1.05); }
+.about-wide { margin-top: 2rem; border-radius: var(--radius); border: 1px solid var(--border); }
 @media (max-width: 860px) {
   .about { grid-template-columns: 1fr; }
   .about-photo { max-width: 420px; }
